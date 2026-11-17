@@ -1603,6 +1603,12 @@ public class Test{
 ### ArrayList
 
 ![image description](/public/25.png)
+![image description](/public/26.png)
+![image description](/public/27.png)
+![image description](/public/28.png)
+![image description](/public/29.png)
+![image description](/public/30.png)
+
 
 
 ```java
@@ -1754,19 +1760,161 @@ public class Test{
 }
 ```
 
+## LinkedList
+![image description](/public/31.png)
+![image description](/public/32.png)
+![image description](/public/33.png)
+
 ```java
+class Node{
+    public int value;
+    public Node next;
+
+    public Node(int value, Node next){
+        this.value = value;
+        this.next = next;
+    }
+}
+
+public class Test{
+    public static void main(String[] args){
+
+        Node node1 = new Node(10, null);
+        Node node2 = new Node(20, node1);
+        Node node3 = new Node(30, node2);
+
+        Node temp = node3;
+        while(temp != null){
+            System.out.println(temp.value);
+            temp = temp.next;
+        }
+        /*
+            30
+            20
+            10
+        */
+
+    }
+}
 ```
 
 ```java
+import java.util.LinkedList;
+import java.util.Arrays;
+
+public class Test{
+    public static void main(String[] args){
+        LinkedList<Integer> l1 = new LinkedList<>();
+        l1.add(10);
+        l1.add(34);
+        l1.add(25);
+        l1.addFirst(16);    // O(1)
+        l1.addLast(23);     // O(1)
+        System.out.println(l1.get(1));  // O(n)
+        l1.remove(1);       // [16, 34, 25, 23]
+        l1.removeIf(x -> x%2 == 0);     // [25, 23]
+        l1.removeAll(new LinkedList<Integer>(Arrays.asList(25, 23, 14)));
+        System.out.println(l1);     // []
+
+    }
+}
+```
+## Vector
+![image description](/public/34.png)
+![image description](/public/35.png)
+![image description](/public/36.png)
+![image description](/public/37.png)
+![image description](/public/38.png)
+
+```java
+import java.util.LinkedList;
+import java.util.Arrays;
+import java.util.Vector;
+
+public class Test{
+    public static void main(String[] args){
+        Vector<Integer> v1 = new Vector<>(5, 3);    // initialCapacity, capacityIncrement
+        System.out.println(v1.capacity());  // 5
+        v1.add(12);
+        v1.add(43);
+        v1.add(25);
+        v1.add(28);
+        v1.add(30);
+        System.out.println(v1.capacity());  // 5
+        v1.add(32);
+        System.out.println(v1.capacity());  // 8
+
+    }
+}
 ```
 
 ```java
+import java.util.LinkedList;
+import java.util.Arrays;
+import java.util.Vector;
+import java.util.ArrayList;
+
+
+public class Test{
+    public static void main(String[] args){
+        // ArrayList<Integer> a1 = new ArrayList<>();
+        Vector<Integer> a1 = new Vector<>();
+        Thread t1 = new Thread(()->{
+            for(int i = 0; i < 1000; i++){
+                a1.add(i);
+            }
+        });
+
+        Thread t2 = new Thread(()->{
+            for(int i = 0; i < 1000; i++){
+                a1.add(i);
+            }
+        });
+
+        t1.start();
+        t2.start();
+
+        try{
+            t1.join();
+            t2.join();
+        }catch(Exception e){
+            System.out.println(e);
+        }
+
+        System.out.println(a1.size());  
+
+        /*
+            1865 -> ArrayList
+            2000 -> Vector
+        */
+    }
+}
 ```
 
-```java
-```
+## Stack
+![image description](/public/39.png)
 
 ```java
+import java.util.LinkedList;
+import java.util.Arrays;
+import java.util.Vector;
+import java.util.ArrayList;
+import java.util.Stack;
+
+
+public class Test{
+    public static void main(String[] args){
+        Stack<Integer> s1 = new Stack<>();
+        s1.push(1);
+        s1.push(2);
+        s1.push(3);
+        System.out.println(s1);     // [1, 2, 3]
+        System.out.println(s1.pop());   // 3
+        System.out.println(s1.peek());  // 2
+        System.out.println(s1.isEmpty());   // false
+        System.out.println(s1.size());  // 2
+    }
+}
 ```
 
 
