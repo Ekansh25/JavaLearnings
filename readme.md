@@ -36,6 +36,7 @@ two
 ```
 
 ## Data Types
+- Check operand data types to avoid potential data loss during type conversion, while performing operations.
 ```java
 class Test{
     public static void main(String[] args){
@@ -139,6 +140,7 @@ class Test{
 ```
 
 ## Operators
+- New thing is Unsigned right shift operator
 ```java
 class Test{
     public static void main(String[] args){
@@ -1447,8 +1449,6 @@ public class Test{
         System.out.println(Math.log(5));    // 1.6094379...
         System.out.println(Math.PI);    // 3.141592653589793
         System.out.println((int) (Math.random() * 10));
-        System.out.println(Math.PI);
-        System.out.println(Math.PI);
     }
 }
 ```
