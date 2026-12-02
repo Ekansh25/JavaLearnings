@@ -1913,30 +1913,327 @@ public class Test{
         System.out.println(s1.peek());  // 2
         System.out.println(s1.isEmpty());   // false
         System.out.println(s1.size());  // 2
+        System.out.println(s1);
+        System.out.println(s1.search(1));   // 2 - stack indixing starts with 1 and it counts from top
+
+        LinkedList<Integer> s2 = new LinkedList<>();
+        s2.addLast(10);
+        s2.addLast(20);
+        s2.addLast(30);
+        System.out.println(s2.getLast());   // 30
+        System.out.println(s2.removeLast());    // 30
+        System.out.println(s2.size());      // 2
+        System.out.println(s2.isEmpty());    // False
     }
 }
 ```
 
+### Important Note:
+- `ArrayList` & `LinkedList` are not **thread** and `Vector` &
+`Stack` are **thread** safe but compromise with performance so that new collection class in `CopyOnWriteArrayList` comes in role
+
+![image description](/public/40.png)
 
 ```java
+import java.util.LinkedList;
+import java.util.Arrays;
+import java.util.Vector;
+import java.util.ArrayList;
+import java.util.Stack;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+
+public class Test{
+    public static void main(String[] args){
+        // ArrayList<String> shoppingList = new ArrayList<>();
+        /*
+            Initial Shopping list: [Milk, Eggs, Bread]
+            Milk
+            Eggs
+            Adding butter while reading..
+            Exception in thread "main" java.util.ConcurrentModificationException
+                    at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1104)
+                    at java.base/java.util.ArrayList$Itr.next(ArrayList.java:1058)
+                    at Test.main(Test.java:18)
+        */
+        CopyOnWriteArrayList<String> shoppingList = new CopyOnWriteArrayList<>();
+        shoppingList.add("Milk");
+        shoppingList.add("Eggs");
+        shoppingList.add("Bread");
+        System.out.println("Initial Shopping list: " + shoppingList);
+
+        for(String item: shoppingList){
+            System.out.println(item);
+            if(item.equals("Eggs")){
+                shoppingList.add("Butter");
+                System.out.println("Adding butter while reading..");
+            }
+        }
+
+        System.out.println("Final ShoppingList: " + shoppingList);
+    }
+}
+
+/*
+Initial Shopping list: [Milk, Eggs, Bread]
+Milk
+Eggs
+Adding butter while reading..
+Bread
+Final ShoppingList: [Milk, Eggs, Bread, Butter]
+*/
 ```
 
-```java
-```
+## HashMap
+
+![image description](/public/41.png)
+![image description](/public/42.png)
+![image description](/public/43.png)
+![image description](/public/44.png)
+![image description](/public/45.png)
+![image description](/public/46.png)
+![image description](/public/47.png)
+![image description](/public/48.png)
+![image description](/public/49.png)
+![image description](/public/50.png)
+![image description](/public/51.png)
+![image description](/public/52.png)
+![image description](/public/53.png)
+![image description](/public/54.png)
+![image description](/public/55.png)
+![image description](/public/56.png)
+![image description](/public/57.png)
+![image description](/public/58.png)
+![image description](/public/59.png)
+![image description](/public/60.png)
+![image description](/public/61.png)
+![image description](/public/62.png)
+![image description](/public/63.png)
+![image description](/public/64.png)
+![image description](/public/65.png)
+![image description](/public/66.png)
+![image description](/public/67.png)
+![image description](/public/68.png)
+![image description](/public/69.png)
+![image description](/public/70.png)
+![image description](/public/71.png)
+![image description](/public/72.png)
+![image description](/public/73.png)
+![image description](/public/74.png)
+![image description](/public/75.png)
 
 ```java
+import java.util.LinkedList;
+import java.util.Arrays;
+import java.util.Vector;
+import java.util.ArrayList;
+import java.util.Stack;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.HashMap;
+import java.util.Set;
+
+
+public class Test{
+    public static void main(String[] args){
+        HashMap<Integer, String> map = new HashMap<>();
+        map.put(12, "Ekansh");
+        map.put(2, "Akshat");
+        map.put(32, "Karan");
+        System.out.println(map);    // {32=Karan, 2=Akshat, 12=Ekansh}
+        System.out.println(map.get(2));     // Akshat
+        System.out.println(map.containsKey(2));     // true
+        System.out.println(map.containsValue("Akshat"));     // true
+        
+        Set<Integer> keySet = map.keySet();
+        for(Integer i: keySet){
+            System.out.println(map.get(i));
+        }
+
+        System.out.println(map.remove(2));  // Akshat
+
+        System.out.println(map.get(63));    // null
+
+        System.out.println(map.putIfAbsent(2, "Akshat"));   // null - If already present return null
+
+        System.out.println(map.putIfAbsent(2, "Name"));
+
+    }
+}
 ```
 
-```java
-```
+## LinkedHashMap
 
 ```java
+import java.util.LinkedList;
+import java.util.Arrays;
+import java.util.Vector;
+import java.util.ArrayList;
+import java.util.Stack;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.HashMap;
+import java.util.Set;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+
+public class Test{
+    public static void main(String[] args){
+        LinkedHashMap<Integer, String> map = new LinkedHashMap<>(11, 0.3f, true);
+        // initialCapacity, loadFactor, accessOrder
+        map.put(12, "Ekansh");
+        map.put(2, "Akshat");
+        map.put(32, "Karan");
+        System.out.println(map);    // {12=Ekansh, 2=Akshat, 32=Karan}
+        
+        System.out.println(map.get(2));
+
+        System.out.println(map.get(12));
+
+        for(Map.Entry<Integer, String> entry : map.entrySet()){
+            System.out.println(entry.getKey() + ": " + entry.getValue());
+        }
+        // and the latest used element comes at top
+        /*
+            32: Karan
+            2: Akshat
+            12: Ekansh
+        */
+
+    }
+}
 ```
 
-```java
-```
+## IdentityHashMap
 
 ```java
+import java.util.IdentityHashMap;
+import java.util.HashMap;
+
+public class Test{
+    public static void main(String[] args){
+        HashMap<String, Integer> map1 = new HashMap<>();
+        String key1 = new String("Hello");
+        String key2 = new String("Hello");
+
+        System.out.println(key1 == key2);       // false
+        System.out.println(key1.equals(key2));  // true
+
+        map1.put(key1, 1);
+        map1.put(key2, 2);
+
+        System.out.println(map1);    // {Hello=2} - when new element added check using .equals method
+        
+        IdentityHashMap<String, Integer> map2 = new IdentityHashMap<>();
+        map2.put(key1, 1);
+        map2.put(key2, 2);
+
+        System.out.println(map2);    // {Hello=1, Hello=2} - here checks using == operator
+    }
+}
+```
+
+## Comparable
+- `Comparator` - used when we write custom logic
+- `Comparable` - used where natural sort of ording perform 
+
+
+```java
+import java.util.IdentityHashMap;
+import java.util.HashMap;
+import java.util.ArrayList;
+
+public class Test{
+    public static void main(String[] args){
+        ArrayList<Student> arr = new ArrayList<>();
+        arr.add(new Student("Aksaht", 9.7));
+        arr.add(new Student("Ekansh", 8.1));
+        arr.add(new Student("kavya", 9.9));
+
+        System.out.println(arr);    // [{name = 'Aksaht', gpa = 9.7}, {name = 'Ekansh', gpa = 8.1}, {name = 'kavya', gpa = 9.9}]
+
+        arr.sort(null);
+
+        System.out.println(arr);    // [{name = 'kavya', gpa = 9.9}, {name = 'Aksaht', gpa = 9.7}, {name = 'Ekansh', gpa = 8.1}]
+    }
+}
+
+
+class Student implements Comparable<Student>{
+    private String name;
+    private double gpa;
+
+    public Student(String name, double gpa){
+        this.name = name;
+        this.gpa = gpa;
+    }
+
+    @Override
+    public int compareTo(Student o){
+        return (o.gpa - this.gpa) < 0? -1: 1;
+    }
+
+    @Override
+    public String toString(){
+        return "{name = '"+this.name+"', gpa = "+this.gpa+"}";
+    }
+}
+```
+## SortedMap
+
+![image description](/public/77.png)
+- Red / Black Tree
+
+```java
+import java.util.IdentityHashMap;
+import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+public class Test{
+    public static void main(String[] args){
+        SortedMap<Integer, String> tMap = new TreeMap<>();
+        tMap.put(32, "Ekansh");
+        tMap.put(10, "Akshat");
+        tMap.put(42, "Kavya");
+
+        System.out.println(tMap);   // {10=Akshat, 32=Ekansh, 42=Kavya}
+
+        System.out.println(tMap.get(10));   // Akshat
+        System.out.println(tMap.containsKey(10));   // true
+        System.out.println(tMap.containsValue("Kavya"));    // true
+        System.out.println(tMap.firstKey());    // 10
+        System.out.println(tMap.lastKey());     // 42
+        System.out.println(tMap.headMap(32));   // {10=Akshat} 
+        System.out.println(tMap.tailMap(32));   // {32=Ekansh, 42=Kavya}
+    }
+}
+```
+## NavigableMap
+
+```java
+import java.util.IdentityHashMap;
+import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.SortedMap;
+import java.util.TreeMap;
+import java.util.NavigableMap;
+
+public class Test{
+    public static void main(String[] args){
+        NavigableMap<Integer, String> tMap = new TreeMap<>();
+        tMap.put(32, "Ekansh");
+        tMap.put(10, "Akshat");
+        tMap.put(42, "Kavya");
+
+        System.out.println(tMap);   // {10=Akshat, 32=Ekansh, 42=Kavya}
+
+        System.out.println(tMap.lowerKey(32));      // 10
+        System.out.println(tMap.ceilingKey(32));    // 32
+        System.out.println(tMap.higherEntry(32));   // 42=Kavya
+        System.out.println(tMap.descendingMap());   // {42=Kavya, 32=Ekansh, 10=Akshat}
+    }
+}
 ```
 
 ```java
