@@ -2181,6 +2181,7 @@ class Student implements Comparable<Student>{
 ## SortedMap
 
 ![image description](/public/77.png)
+
 - Red / Black Tree
 
 ```java
@@ -2211,6 +2212,8 @@ public class Test{
 ```
 ## NavigableMap
 
+![image description](/public/78.png)
+
 ```java
 import java.util.IdentityHashMap;
 import java.util.HashMap;
@@ -2235,31 +2238,347 @@ public class Test{
     }
 }
 ```
+## ConcurrentHashMap
+
+- thread safe
+![image description](/public/79.png)
+![image description](/public/80.png)
 
 ```java
+import java.util.HashMap;
+
+public class Test{
+    public static void main(String[] args){
+        // System.out.println("Hii");
+
+        HashMap<Integer, String> map = new HashMap<>();
+        Thread t1 = new Thread(()->{
+            for(int i=0;i<1000;i++){
+                map.put(i, "thread1");
+            }
+        });
+
+        Thread t2 = new Thread(()->{
+            for(int i=1000;i<2000;i++){
+                map.put(i, "thread1");
+            }
+        });
+
+        t1.start();
+        t2.start();
+
+        try{
+            t1.join();
+            t2.join();
+        }catch(Exception e){
+            System.out.println(e);
+        }
+
+        System.out.println(map.size());     // 1058
+    }
+}
 ```
 
+## ConcurrentSkipListMap
+![image description](/public/81.png)
+![image description](/public/82.png)
 
 ```java
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentSkipListMap;
+import java.util.HashMap;
+
+public class Test{
+    public static void main(String[] args){
+
+        ConcurrentHashMap<Integer, String> map = new ConcurrentHashMap<>();
+        ConcurrentSkipListMap<Integer, String> map = new ConcurrentSkipListMap<>();
+    }
+}
 ```
 
-```java
-```
+## EnumMap
+![image description](/public/83.png)
+
+## ImmutableMap
+- Unmodifiable map
 
 ```java
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentSkipListMap;
+import java.util.Map;
+
+public class Test{
+    public static void main(String[] args){
+        Map<String, Integer> map = Map.ofEntries(Map.entry("one", 1), Map.entry("two", 2));
+        System.out.println(map.get("one"));     // 1
+    }
+}
 ```
 
-```java
-```
+## Set
+
+![image description](/public/84.png)
+- Similarly LinkedHash (maintains order) and TreeSet (Sorted)
 
 ```java
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.ConcurrentSkipListSet;
+
+public class Test{
+    public static void main(String[] args){
+        Set<Integer> set = new HashSet<>();
+        set.add(23);
+        set.add(1);
+        set.add(1);
+        set.add(12);
+
+        System.out.println(set);    // [1, 23, 12]
+        System.out.println(set.contains(12));   // true
+        System.out.println(set.remove(12));     // true
+
+        // for thread-safe
+
+        Set<Integer> conSet = new ConcurrentSkipListSet<>();
+
+        // Unmodifiable Set
+
+        Set<Integer> unSet = Set.of(3,24,1);
+        System.out.println(unSet);  // [24, 1, 3]
+    }
+}
 ```
+## CopyOnWriteArraySet (ConcurrentSkipListSet -  also same as it is)
+```java
+import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.Set;
+import java.util.concurrent.ConcurrentSkipListSet;
+
+public class Test{
+    public static void main(String[] args){
+        CopyOnWriteArraySet<Integer> set = new CopyOnWriteArraySet<>();
+        set.add(23);
+        set.add(3);
+        set.add(54);
+
+        for(Integer i: set){
+            System.out.println(i);
+
+            if(i == 3) set.add(21);
+        }
+
+        System.out.println(set);
+    }
+}
+
+/*
+    23
+    3
+    54
+    [23, 3, 54, 21]
+*/
+```
+## Queue
+![image description](/public/85.png)
+![image description](/public/86.png)
+![image description](/public/87.png)
+```java
+import java.util.Queue;
+import java.util.LinkedList;
+import java.util.concurrent.ArrayBlockingQueue;
+
+public class Test{
+    public static void main(String[] args){
+        // Queue<Integer> q = new Queue<>();
+        /*
+        throws error becz Queue is an interface
+            Test.java:5: error: Queue is abstract; cannot be instantiated
+                    Queue<Integer> q = new Queue<>();
+                                    ^
+            1 error
+        */
+        Queue<Integer> q = new LinkedList<>();
+        q.add(1);
+
+        System.out.println(q.remove());     // 1 (throws exception when there is no element in queue)
+        System.out.println(q.poll());       // return null when there is no element in queue
+        
+        // System.out.println(q.element());     // throws exception when there is no element in queue
+        System.out.println(q.peek());       // return null when there is no element in queue
+
+        Queue<Integer> q2 = new ArrayBlockingQueue<>(2);    // Allow passing capacity
+        q2.add(1);
+        q2.add(2);
+        // q2.add(3);   --> throws error
+        q2.offer(3);    // not thrown error
+
+        System.out.println(q2);
+
+    }
+}
+```
+## PriorityQueue
+![image description](/public/88.png)
+- PriorityQueue is implemented as min-heap by default (for natural ordering)
+```java
+import java.util.Queue;
+import java.util.LinkedList;
+import java.util.PriorityQueue;
+
+public class Test{
+    public static void main(String[] args){
+        PriorityQueue<Integer> q = new PriorityQueue<>();
+        q.add(10);
+        q.add(7);
+        q.add(12);
+        q.add(23);
+
+        System.out.println(q);  // [7, 10, 12, 23]
+        System.out.println(q.peek());   // 7
+
+        while(!q.isEmpty()){
+            System.out.println(q.poll());
+        }
+        /*
+            7
+            10
+            12
+            23
+        */
+    }
+}
+```
+## Deque
+![image description](/public/89.png)
+![image description](/public/90.png)
+![image description](/public/91.png)
 
 ```java
-```
+import java.util.ArrayDeque;
+import java.util.Deque;
 
-```java
-```
+public class Test{
+    public static void main(String[] args){
+        Deque<Integer> dq = new ArrayDeque<>();
+        // Internal Working as Circular Array
 
+        dq.addFirst(23);
+        dq.addFirst(66);
+        dq.addLast(54);
+        
+        System.out.println(dq);     // [66, 23, 54]
+    }
+}
+```
+## BlockingQueue
+
+![image description](/public/92.png)
 ```java
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+
+
+public class Test{
+    public static void main(String[] args){
+        BlockingQueue<Integer> bq = new ArrayBlockingQueue<>(5);
+        // A bounded, blocking queue backed by circular array
+        // low memory overhead
+        // uses a single lock for enqueue and dequeue operations
+        // more thread --> more problem
+        Thread producer = new Thread(new Producer(bq));
+        Thread consumer = new Thread(new Consumer(bq));
+
+        producer.start();
+        consumer.start();
+
+        // Another implementation of BlockingQueue is using a LinkedBlockingQueue
+        BlockingQueue<Integer> bq1 = new LinkedBlockingQueue<>();
+        // bydefault create an Integer.MAX_VALUE size array
+        // Optionaly bounded, backed by LinkedList
+        // uses a two separate lock for enqueue and dequeue operations
+        // Higher concurrence between producer and consumer
+    }
+}
+
+class Producer implements Runnable{
+
+    private BlockingQueue<Integer> bq;
+
+    private int value = 0;
+
+    public Producer(BlockingQueue<Integer> bq){
+        this.bq = bq;
+    }
+
+    @Override
+    public void run(){
+        while(true){
+            try{
+                bq.put(value);
+                System.out.println("Producer produced: " + value);
+                value++;
+                Thread.sleep(1000);
+            }catch(Exception e){
+                Thread.currentThread().interrupt();
+                System.out.println(e);
+            }
+            
+        }
+    }
+}
+
+
+class Consumer implements Runnable{
+
+    private BlockingQueue<Integer> bq;
+
+    public Consumer(BlockingQueue<Integer> bq){
+        this.bq = bq;
+    }
+
+    @Override
+    public void run(){
+        while(true){
+            try{
+                Integer value = bq.take();
+                System.out.println("Consumer consumed: " + value);
+                Thread.sleep(2000);
+            }catch(Exception e){
+                Thread.currentThread().interrupt();
+                System.out.println(e);
+            }
+            
+        }
+    }
+}
+
+
+/*
+    Producer produced: 0
+    Consumer consumed: 0
+    Producer produced: 1
+    Consumer consumed: 1
+    Producer produced: 2
+    Producer produced: 3
+    Consumer consumed: 2
+    Producer produced: 4
+    Producer produced: 5
+    Consumer consumed: 3
+    Producer produced: 6
+    Producer produced: 7
+    Consumer consumed: 4
+    Producer produced: 8
+    Producer produced: 9
+    Consumer consumed: 5
+    Producer produced: 10
+    Consumer consumed: 6
+    Producer produced: 11
+    Consumer consumed: 7
+    Producer produced: 12
+    Consumer consumed: 8
+    Producer produced: 13
+    Consumer consumed: 9
+    Producer produced: 14
+*/
 ```
