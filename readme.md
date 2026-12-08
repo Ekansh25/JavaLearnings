@@ -2498,6 +2498,11 @@ public class Test{
         // Optionaly bounded, backed by LinkedList
         // uses a two separate lock for enqueue and dequeue operations
         // Higher concurrence between producer and consumer
+
+        BlockingQueue<Integer> bq = new PriorityBlockingQueue<>();
+        // unbounded
+        // default initial capacity 11 and order element acording to their natual ordering or a provided comparator
+        // Binary Heap as arrayand can grow dynamically
     }
 }
 
@@ -2581,4 +2586,162 @@ class Consumer implements Runnable{
     Consumer consumed: 9
     Producer produced: 14
 */
+```
+
+## SynchronousQueue
+
+```java
+import java.util.concurrent.SynchronousQueue;
+import java.util.concurrent.BlockingQueue;
+
+
+public class Test{
+    public static void main(String[] args){
+        BlockingQueue<String> bq = new SynchronousQueue<>();
+        // each insert operation must wait for a correspondin remove operation by another thread or vice versa
+        // it cannot store element, capacity of at most one element
+
+        Thread t1 = new Thread(() -> {
+            try{
+                System.out.println("Producer is waiting to transfer..");
+                bq.put("Hello from Producer");
+                System.out.println("Producer has transferred the message");
+            }catch(Exception e){
+                Thread.currentThread().interrupt();
+                System.err.println(e);
+            }
+        });
+
+        Thread t2 = new Thread(() -> {
+            try{
+                System.out.println("Consumer is waiting to receive..");
+                String message = bq.take();
+                System.out.println("Consumer has received the message: " + message);
+            }catch(Exception e){
+                Thread.currentThread().interrupt();
+                System.err.println(e);
+            }
+        });
+
+        t1.start();
+        t2.start();
+    }
+}
+
+/*
+Consumer is waiting to receive..
+Producer is waiting to transfer..
+Producer has transferred the message
+Consumer has received the message: Hello from Producer
+*/
+```
+
+## DelayQueue
+
+```java
+import java.util.concurrent.DelayQueue;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.TimeUnit;
+
+
+public class Test{
+    public static void main(String[] args){
+        BlockingQueue<DelayedTask> bq = new DelayQueue<>();
+        // Thread-safe unbounded blocking queue
+        // Elements can only be takend from the queue when their delay has expired
+        // useful for scheduling tasks to be executed after a certain delay
+        // internally priority queue
+        try{
+            bq.put(new DelayedTask("Task1", 5, TimeUnit.SECONDS));
+            bq.put(new DelayedTask("Task2", 3, TimeUnit.SECONDS));
+            bq.put(new DelayedTask("Task3", 7, TimeUnit.SECONDS));
+        }catch(InterruptedException e){
+            Thread.currentThread().interrupt();
+        }
+
+        while(!bq.isEmpty()){
+            try {
+                DelayedTask t = bq.take();
+                System.out.println(t.getTaskName());
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+}
+
+class DelayedTask implements Delayed{
+    private final String taskName;
+    private final long startTime;
+
+    public DelayedTask(String taskName, long delay, TimeUnit unit){
+        this.taskName = taskName;
+        this.startTime = System.currentTimeMillis() + unit.toMillis(delay);
+    }
+
+    @Override
+    public long getDelay(TimeUnit unit){
+        long remaining = this.startTime - System.currentTimeMillis();
+        return unit.convert(remaining, TimeUnit.MILLISECONDS);
+    }
+
+    @Override
+    public int compareTo(Delayed o){
+        if(this.startTime < ((DelayedTask) o).startTime) return -1;
+        else if(this.startTime > ((DelayedTask) o).startTime) return 1;
+        else return 0;
+    }
+
+    public String getTaskName(){
+        return this.taskName;
+    }
+}
+
+/*
+    Task2
+    Task1
+    Task3
+*/
+```
+
+## ConcurrentLinkedQueue
+
+![image description](/public/93.png)
+![image description](/public/94.png)
+![image description](/public/95.png)
+
+```java
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.TimeUnit;
+
+
+public class Test{
+    public static void main(String[] args){
+        ConcurrentLinkedQueue<String> lq = new ConcurrentLinkedQueue<>();
+
+        Thread producer = new Thread(() -> {
+            while(true){
+                try{
+                    lq.add("Task " + System.currentTimeMillis());
+                }catch(Exception e){
+                    e.printStackTrace();
+                }
+            }
+        });
+
+        Thread consumer = new Thread(() -> {
+            while(true){
+                try{
+                    System.out.println(lq.poll());
+                }catch(Exception e){
+                    e.printStackTrace();
+                }
+            }
+        });
+
+        producer.start();
+        consumer.start();
+    }
+}
 ```
