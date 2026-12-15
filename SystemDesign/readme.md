@@ -120,3 +120,56 @@
 ![Image Description](/SystemDesign/Public/86.png)
 ![Image Description](/SystemDesign/Public/87.png)
 ![Image Description](/SystemDesign/Public/88.png)
+
+- First rule of scaling is making server stateless, now you can kill one, restart one and add one server.
+
+![Image Description](/SystemDesign/Public/89.png)
+
+### Enterview Byte
+
+- You scaled you server from 2 -> 5 and user getting randomly  logged out what could happed?
+
+![Image Description](/SystemDesign/Public/90.png)
+![Image Description](/SystemDesign/Public/91.png)
+![Image Description](/SystemDesign/Public/92.png)
+![Image Description](/SystemDesign/Public/93.png)
+
+
+- As bonous point you can also mention the `Sticky Session` concept which but now the load won't distribute properly.
+
+![Image Description](/SystemDesign/Public/94.png)
+![Image Description](/SystemDesign/Public/95.png)
+![Image Description](/SystemDesign/Public/96.png)
+
+- Which database should i use?
+
+![Image Description](/SystemDesign/Public/97.png)
+![Image Description](/SystemDesign/Public/98.png)
+![Image Description](/SystemDesign/Public/99.png)
+
+- The data model is not the database choice.
+- Data Model just says what we stores and how the pieces connect together.
+
+![Image Description](/SystemDesign/Public/100.png)
+
+- you have analyse the access patter based on the question you ask for the users
+
+![Image Description](/SystemDesign/Public/101.png)
+![Image Description](/SystemDesign/Public/102.png)
+![Image Description](/SystemDesign/Public/103.png)
+![Image Description](/SystemDesign/Public/104.png)
+![Image Description](/SystemDesign/Public/105.png)
+![Image Description](/SystemDesign/Public/106.png)
+![Image Description](/SystemDesign/Public/107.png)
+![Image Description](/SystemDesign/Public/108.png)
+![Image Description](/SystemDesign/Public/109.png)
+![Image Description](/SystemDesign/Public/110.png)
+![Image Description](/SystemDesign/Public/111.png)
+![Image Description](/SystemDesign/Public/112.png)
+![Image Description](/SystemDesign/Public/113.png)
+![Image Description](/SystemDesign/Public/114.png)
+![Image Description](/SystemDesign/Public/115.png)
+![Image Description](/SystemDesign/Public/116.png)
+
+### Enterview Byte
+
