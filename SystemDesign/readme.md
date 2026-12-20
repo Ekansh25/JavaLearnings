@@ -173,3 +173,115 @@
 
 ### Enterview Byte
 
+![Image Description](/SystemDesign/Public/117.png)
+![Image Description](/SystemDesign/Public/118.png)
+![Image Description](/SystemDesign/Public/119.png)
+![Image Description](/SystemDesign/Public/120.png)
+![Image Description](/SystemDesign/Public/121.png)
+![Image Description](/SystemDesign/Public/122.png)
+![Image Description](/SystemDesign/Public/123.png)
+![Image Description](/SystemDesign/Public/124.png)
+![Image Description](/SystemDesign/Public/125.png)
+
+- When new user came, then index has to know where to find new user, means every new write to the table means extra work need to do to update the index
+
+![Image Description](/SystemDesign/Public/126.png)
+![Image Description](/SystemDesign/Public/127.png)
+![Image Description](/SystemDesign/Public/128.png)
+![Image Description](/SystemDesign/Public/129.png)
+![Image Description](/SystemDesign/Public/130.png)
+![Image Description](/SystemDesign/Public/131.png)
+![Image Description](/SystemDesign/Public/132.png)
+![Image Description](/SystemDesign/Public/133.png)
+![Image Description](/SystemDesign/Public/134.png)
+![Image Description](/SystemDesign/Public/135.png)
+![Image Description](/SystemDesign/Public/136.png)
+![Image Description](/SystemDesign/Public/137.png)
+![Image Description](/SystemDesign/Public/138.png)
+![Image Description](/SystemDesign/Public/139.png)
+![Image Description](/SystemDesign/Public/140.png)
+![Image Description](/SystemDesign/Public/141.png)
+![Image Description](/SystemDesign/Public/142.png)
+![Image Description](/SystemDesign/Public/143.png)
+![Image Description](/SystemDesign/Public/144.png)
+![Image Description](/SystemDesign/Public/145.png)
+![Image Description](/SystemDesign/Public/146.png)
+![Image Description](/SystemDesign/Public/147.png)
+![Image Description](/SystemDesign/Public/148.png)
+
+- How do you keep the cache consistent
+
+![Image Description](/SystemDesign/Public/149.png)
+![Image Description](/SystemDesign/Public/150.png)
+![Image Description](/SystemDesign/Public/151.png)
+![Image Description](/SystemDesign/Public/152.png)
+![Image Description](/SystemDesign/Public/153.png)
+![Image Description](/SystemDesign/Public/154.png)
+![Image Description](/SystemDesign/Public/155.png)
+![Image Description](/SystemDesign/Public/156.png)
+![Image Description](/SystemDesign/Public/157.png)
+![Image Description](/SystemDesign/Public/158.png)
+![Image Description](/SystemDesign/Public/159.png)
+![Image Description](/SystemDesign/Public/160.png)
+![Image Description](/SystemDesign/Public/161.png)
+![Image Description](/SystemDesign/Public/162.png)
+![Image Description](/SystemDesign/Public/163.png)
+![Image Description](/SystemDesign/Public/164.png)
+![Image Description](/SystemDesign/Public/165.png)
+![Image Description](/SystemDesign/Public/166.png)
+![Image Description](/SystemDesign/Public/167.png)
+![Image Description](/SystemDesign/Public/168.png)
+![Image Description](/SystemDesign/Public/169.png)
+![Image Description](/SystemDesign/Public/170.png)
+![Image Description](/SystemDesign/Public/171.png)
+![Image Description](/SystemDesign/Public/172.png)
+![Image Description](/SystemDesign/Public/173.png)
+![Image Description](/SystemDesign/Public/174.png)
+![Image Description](/SystemDesign/Public/175.png)
+![Image Description](/SystemDesign/Public/176.png)
+![Image Description](/SystemDesign/Public/177.png)
+![Image Description](/SystemDesign/Public/178.png)
+![Image Description](/SystemDesign/Public/179.png)
+![Image Description](/SystemDesign/Public/180.png)
+
+- Always perform write operation on primary database, becz we perform write on multiple database then there is possiblity of inconsistency of data.
+
+![Image Description](/SystemDesign/Public/181.png)
+![Image Description](/SystemDesign/Public/182.png)
+![Image Description](/SystemDesign/Public/183.png)
+![Image Description](/SystemDesign/Public/184.png)
+![Image Description](/SystemDesign/Public/185.png)
+
+- Alan uploads a new photos and that writes to the primary database, and then alan refresh page to view the uploaded photo and that query goes to another replica database, and that does not recieve the phot from primary database yet. 
+
+![Image Description](/SystemDesign/Public/186.png)
+
+- when Alan loads his profiles that query goes to primary database and when other users view Alan profile that query may goes to replica database. that's called **Strong Consistency**.
+
+![Image Description](/SystemDesign/Public/187.png)
+![Image Description](/SystemDesign/Public/188.png)
+![Image Description](/SystemDesign/Public/189.png)
+![Image Description](/SystemDesign/Public/190.png)
+![Image Description](/SystemDesign/Public/191.png)
+![Image Description](/SystemDesign/Public/192.png)
+![Image Description](/SystemDesign/Public/193.png)
+![Image Description](/SystemDesign/Public/194.png)
+![Image Description](/SystemDesign/Public/195.png)
+![Image Description](/SystemDesign/Public/196.png)
+![Image Description](/SystemDesign/Public/197.png)
+![Image Description](/SystemDesign/Public/198.png)
+![Image Description](/SystemDesign/Public/199.png)
+
+- A good shard key divides data properly 
+
+![Image Description](/SystemDesign/Public/200.png)
+![Image Description](/SystemDesign/Public/201.png)
+![Image Description](/SystemDesign/Public/202.png)
+![Image Description](/SystemDesign/Public/203.png)
+
+- Consistent hashing make sure that we will move least amount of data between shards when we add more shards 
+
+![Image Description](/SystemDesign/Public/204.png)
+![Image Description](/SystemDesign/Public/205.png)
+![Image Description](/SystemDesign/Public/206.png)
+![Image Description](/SystemDesign/Public/207.png)
