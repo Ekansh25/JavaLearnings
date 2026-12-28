@@ -527,4 +527,29 @@
 ![Image Description](/SystemDesign/Public/425.png)
 ![Image Description](/SystemDesign/Public/426.png)
 ![Image Description](/SystemDesign/Public/427.png)
+![Image Description](/SystemDesign/Public/428.png)
+![Image Description](/SystemDesign/Public/429.png)
+![Image Description](/SystemDesign/Public/430.png)
+![Image Description](/SystemDesign/Public/431.png)
+![Image Description](/SystemDesign/Public/432.png)
+
+- The Note we put in shared storage is called idempotancy key
+
+
+![Image Description](/SystemDesign/Public/433.png)
+![Image Description](/SystemDesign/Public/434.png)
+![Image Description](/SystemDesign/Public/435.png)
+![Image Description](/SystemDesign/Public/436.png)
+![Image Description](/SystemDesign/Public/437.png)
+![Image Description](/SystemDesign/Public/438.png)
+![Image Description](/SystemDesign/Public/439.png)
+![Image Description](/SystemDesign/Public/440.png)
+![Image Description](/SystemDesign/Public/441.png)
+![Image Description](/SystemDesign/Public/442.png)
+
+- If we get a notification flood due to some events then our queues keep growing, if the queue getting larger then it's a single to add more workers
+
+![Image Description](/SystemDesign/Public/443.png)
+
+- duplicates were never prevented in our design, queue still proceed duplicates we chosoe in our design atleast once delivery 
 
