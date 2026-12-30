@@ -553,3 +553,6 @@
 
 - duplicates were never prevented in our design, queue still proceed duplicates we chosoe in our design atleast once delivery 
 
+![Image Description](/SystemDesign/Public/444.png)
+![Image Description](/SystemDesign/Public/445.png)
+
